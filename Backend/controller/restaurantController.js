@@ -1,4 +1,5 @@
 const Restaurant = require("../models/restaurant");
+const bcrypt=require("bcrypt")
 
 const registerRestaurant = async (req, res) => {
     try {
@@ -19,18 +20,36 @@ const registerRestaurant = async (req, res) => {
                 message: "Restaurant account already exists"
             });
         }
-
-        const data = new Restaurant({ restaurantName, ownerName, email, password, phone, address });
-
+        const hashedpassword=await bcrypt.hash(password,10)
+        const data = new Restaurant({
+            restaurantName,
+            ownerName, 
+            email, 
+            password:hashedpassword, 
+            phone, 
+            address
+        });
+        console.log(data);
         await data.save();
-
-        res.status(201).json({
+        return res.status(201).json({
             success: true,
             message: "Restaurant registered successfully"
         });
 
     } catch (error) {
-        res.status(500).json({
+        if(error.message === "Validation error"){
+            return res.status(409).json({
+                success:false,
+                message:"Validation Error"
+            })
+        }
+        if(error.code===11000){
+            return res.status(409).json({
+                success:false,
+                message:"Email already exists"
+            })
+        }
+         return res.status(500).json({
             success: false,
             message: "Restaurant registration failed",
             error: error.message
@@ -58,28 +77,33 @@ const loginRestaurant = async (req, res) => {
             });
         }
 
-        if (restaurant.password !== password) {
-            return res.status(401).json({
-                success: false,
-                message: "Invalid password"
-            });
-        }
-
-        res.status(200).json({
-            success: true,
-            message: "Restaurant login successful"
+        const validpassword=await bcrypt.compare(password,restaurant.password)
+        if(!validpassword){
+            return res.status(400).json({
+            success: false,
+            message: "Password is wrong"
         });
+    }
 
-    } catch (error) {
-        res.status(500).json({
+        return res.status(200).json({
+            success: true,
+            message: "Restaurant login successful",
+            restaurant:{
+                id:restaurant._id,
+                restaurantName:restaurant.restaurantName,
+                ownerName:restaurant.ownerName,
+                email:restaurant.email,
+                phone:restaurant.phone,
+                address:restaurant.address
+            }
+        });
+    } catch(error) {
+         return res.status(500).json({
             success: false,
             message: "Restaurant login failed",
             error: error.message
         });
     }
-};
+}
 
-module.exports = {
-    registerRestaurant,
-    loginRestaurant
-};
+module.exports = {registerRestaurant,loginRestaurant};

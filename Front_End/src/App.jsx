@@ -33,6 +33,16 @@ import ManageMeals from "./pages/restaurant/manageMeals";
 import Reviews from "./pages/restaurant/reviews";
 import RestaurantProfile from "./pages/restaurant/restaurantProfile";
 
+//Admin pages
+import AdminDashboard from './pages/admin/dashboard'
+import AdminCustomerDetails from './pages/admin/customerDetails'
+import AdminSettings from './pages/admin/settings'
+import AdminFoodDetails from './pages/admin/foodDetails'
+import AdminRestaurantDetails from './pages/admin/restaurantDetails'
+import AdminOrderDetails from './pages/admin/orderDetails'
+import AdminReviews from './pages/admin/reviews'
+import Adminlayout from './pages/admin/adminlayout'
+
 function App() {
   
 
@@ -70,6 +80,16 @@ function App() {
         <Route path="/manageorders" element={<ManageOrders />} />
         <Route path="/reviews" element={<Reviews />} />
         <Route path="/restaurantprofile" element={<RestaurantProfile />} />
+
+        <Route path="/admin" element={<Adminlayout/>}>
+            <Route path="dashboard" element={<AdminDashboard/>}/>
+            <Route path="customerDetails" element={<AdminCustomerDetails/>}/>
+            <Route path="settings" element={<AdminSettings/>}/>
+            <Route path="foodDetails" element={<AdminFoodDetails/>}/>
+            <Route path="restaurantDetails" element={<AdminRestaurantDetails/>}/>
+            <Route path="orderDetails" element={<AdminOrderDetails/>}/>
+            <Route path="reviews" element={<AdminReviews/>}/>
+        </Route>
 
       </Routes>
     </BrowserRouter>

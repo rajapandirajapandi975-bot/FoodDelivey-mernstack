@@ -3,10 +3,12 @@ const router = express.Router();
 
 const {
     registerCustomer,
-    loginCustomer
+    loginCustomer,
+    getcustomers
 } = require("../controller/customerController");
 
 router.post("/register", registerCustomer);
 router.post("/login", loginCustomer);
+router.get("/getcustomers",getcustomers);
 
 module.exports = router;
