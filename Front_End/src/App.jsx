@@ -5,7 +5,6 @@ import viteLogo from './assets/vite.svg'
 import './App.css'
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-// Customer Pages
 import Home from "./pages/customer/home";
 import Register from "./pages/customer/register";
 import Login from "./pages/customer/login";
@@ -20,7 +19,6 @@ import Checkout from "./pages/customer/checkout";
 import MyOrders from "./pages/customer/myOrders";
 import Profile from "./pages/customer/profile";
 
-// Restaurant Pages
 import RestaurantRegister from "./pages/restaurant/restaurantRegister"
 import RestaurantLogin from "./pages/restaurant/restaurantLogin";
 import Dashboard from "./pages/restaurant/dashboard";
@@ -33,7 +31,6 @@ import ManageMeals from "./pages/restaurant/manageMeals";
 import Reviews from "./pages/restaurant/reviews";
 import RestaurantProfile from "./pages/restaurant/restaurantProfile";
 
-//Admin pages
 import AdminDashboard from './pages/admin/dashboard'
 import AdminCustomerDetails from './pages/admin/customerDetails'
 import AdminSettings from './pages/admin/settings'
@@ -44,14 +41,10 @@ import AdminReviews from './pages/admin/reviews'
 import Adminlayout from './pages/admin/adminlayout'
 
 function App() {
-  
-
   return (
     <>
       <BrowserRouter>
       <Routes>
-
-        {/* Customer Routes */}
 
         <Route path="/" element={<Home />} />
         <Route path="/register" element={<Register />} />
@@ -66,8 +59,6 @@ function App() {
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/myorders" element={<MyOrders />} />
         <Route path="/profile" element={<Profile />} />
-
-        {/* Restaurant Routes */}
 
         <Route path="/restaurantregister" element={<RestaurantRegister />} />
         <Route path="/restaurantlogin" element={<RestaurantLogin />} />

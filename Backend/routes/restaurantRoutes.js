@@ -6,9 +6,14 @@ const {
     loginRestaurant,
     getrestaurants
 } = require("../controller/restaurantController");
+const authmiddleware = require("../middleware/authmiddleware");
+const authorizedrole = require("../middleware/rolemiddleware");
 
 router.post("/register", registerRestaurant);
 router.post("/login", loginRestaurant);
-router.get("/getrestaurants",getrestaurants)
+router.get("/getrestaurants",
+    authmiddleware,
+    authorizedrole("user"),
+    getrestaurants)
 
 module.exports = router;

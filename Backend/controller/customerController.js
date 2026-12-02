@@ -1,5 +1,6 @@
 const Customer = require("../models/customer");
 const bcrypt =require("bcrypt");
+const jwt=require("jsonwebtoken")
 const registerCustomer = async (req, res) => {
     try {
         const { name, email, password, phone, address } = req.body;
@@ -62,16 +63,13 @@ const registerCustomer = async (req, res) => {
 const loginCustomer = async (req, res) => {
     try {
         const { email, password } = req.body;
-
         if (!email || !password) {
             return res.status(400).json({
                 success: false,
                 message: "Email and password are required"
             });
         }
-
         const customer = await Customer.findOne({ email });
-
         if (!customer) {
             return res.status(404).json({
                 success: false,
@@ -87,10 +85,18 @@ const loginCustomer = async (req, res) => {
              })
         }
 
+        const token=jwt.sign({
+        id: customer._id,
+        role: "customer"
+    },process.env.JWT_SECRET,{
+        expiresIn:"1d"
+    }
+)
         res.status(200).json({
             success: true,
             message: "Customer login successful",
-            customer:{
+            token:token,
+            user:{
                 id:customer._id,
                 name:customer.name,
                 email:customer.email,
@@ -98,7 +104,6 @@ const loginCustomer = async (req, res) => {
                 address:customer.address
             }
         });
-
     } catch (error) {
         res.status(500).json({
             success: false,
@@ -123,6 +128,5 @@ const getcustomers=async(req,res)=>{
         })
     }
 }
-
 
 module.exports = {registerCustomer,loginCustomer,getcustomers};

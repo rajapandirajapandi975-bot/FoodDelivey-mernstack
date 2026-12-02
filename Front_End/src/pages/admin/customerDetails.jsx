@@ -6,7 +6,13 @@ function AdminCustomerDetails() {
         useEffect(()=>{
             const getdata=async()=>{
                 try{
-                    const response=await API.get("/api/customers/getcustomers")
+                    const token=localStorage.getItem("token")
+                    console.log("Stored Token:", token);
+                    const response=await API.get("/api/customers/getcustomers",{
+                        headers:{
+                            Authorization:`Bearer ${token}`
+                        }
+                    })
                     if(response.data.success===true){
                         setUserdata(response.data.data)
                     }else{
@@ -19,7 +25,6 @@ function AdminCustomerDetails() {
             getdata()
         },[])
     
-
     return ( 
         <>
         <h1>Admin customer details</h1>

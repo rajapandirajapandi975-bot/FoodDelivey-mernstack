@@ -25,17 +25,14 @@ function ManageMeals() {
               value: 1,
               message: "Price must be greater than zero"
             }
-          })}
-        />
+          })}/>
         <p>{errors.price?.message}</p>
-
         <br />
 
         <select
           {...register("category", {
             required: "Select category"
-          })}
-        >
+          })}>
           <option value="">Select Category</option>
           <option value="Veg">Veg</option>
           <option value="Non-Veg">Non-Veg</option>
@@ -44,36 +41,29 @@ function ManageMeals() {
         </select>
 
         <p>{errors.category?.message}</p>
-
         <br />
 
         <textarea
           placeholder="Enter food description"
           {...register("description", {
             required: "Description is required"
-          })}
-        />
+          })}/>
         <p>{errors.description?.message}</p>
         <br />
 
         <select
           {...register("availability", {
             required: "Select availability"
-          })}
-        >
+          })}>
           <option value="">Select Availability</option>
           <option value="Available">Available</option>
           <option value="Unavailable">Unavailable</option>
         </select>
 
         <p>{errors.availability?.message}</p>
-
         <br />
 
-        <button type="submit">
-          Add Meal
-        </button>
-
+        <button type="submit">Add Meal</button>
       </form>
     </div>
   );

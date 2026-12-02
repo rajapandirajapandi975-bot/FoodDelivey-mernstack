@@ -12,30 +12,24 @@ function AddFood() {
         console.log("Food Details:", data);
         alert("Food Added Successfully");
     };
-
     return (
         <div>
             <h2>Add Food</h2>
-
             <form onSubmit={handleSubmit(print)}>
-
                 <label>Food Name</label>
                 <input type="text" placeholder="Enter food name" {...register("name")} />
-                <p>{errors.name?.message}</p>
+                <p>{errors.name.message}</p>
 
                 <label>Food Price</label>
                 <input type="number" placeholder="Enter food price"{...register("price")}/>
-                <p>{errors.price?.message}</p>
-
+                <p>{errors.price.message}</p>
 
                 <label>Food Category</label>
-                <input type="text" placeholder="Enter food category"  {...register("category")} />
-                <p>{errors.category?.message}</p>
+                <input type="text" placeholder="Enter food category"{...register("category")} />
+                <p>{errors.category.message}</p>
 
                 <button type="submit">Add Food</button>
-
             </form>
-
         </div>
     );
 }

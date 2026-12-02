@@ -15,7 +15,6 @@ function Adminlayout() {
                 <Link to="/admin/reviews">   Reviews</Link>
             
             </nav>
-
             <Outlet />
         </div>
     );
