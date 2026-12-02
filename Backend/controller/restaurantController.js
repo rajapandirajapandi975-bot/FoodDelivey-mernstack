@@ -106,4 +106,20 @@ const loginRestaurant = async (req, res) => {
     }
 }
 
-module.exports = {registerRestaurant,loginRestaurant};
+const getrestaurants=async(req,res)=>{
+    try{
+        const restaurants=await Restaurant.find().select("-password")
+        res.status(200).json({
+            success:true,
+            message:"Restaurants data fetched",
+            data: restaurants
+        })
+    }catch(error){
+        res.status(500).json({
+            success:false,
+            message : error.message
+        })
+    }
+}
+
+module.exports = {registerRestaurant,loginRestaurant,getrestaurants};

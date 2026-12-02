@@ -1,48 +1,48 @@
 import { useState } from 'react';
 import { useNavigate, useLocation } from "react-router-dom";
+import API from "../../components/api";
 
 function RestaurantLogin() {
     const navigate = useNavigate();
     const location = useLocation();
     const registerdata = location.state;
     const [formdata, setFormdata] = useState({
-        user: "",
-        pass: ""
+        email: "",
+        password: ""
     });
 
-    const print = (e) => {
+    const handlechange = (e) => {
+    setFormdata({
+        ...formdata,
+        [e.target.name]: e.target.value
+    });
+};
+    const print = async (e) => {
         e.preventDefault();
-        console.log("Register data", registerdata);
+   try {
         console.log("Login data", formdata);
-        if (registerdata && formdata.user=== registerdata.name&& formdata.pass === registerdata.password) 
-          {
-            console.log("Login Success");
-            alert("Restaurant Login Successful");
-            navigate("/dashboard", { state: formdata });
-        } else {
-            console.log("Invalid credentials");
-            alert("Invalid username or password");
-        }
-    };
+        const response = await API.post("/api/restaurants/login",formdata);
 
-    function handlechange(e) {
-        setFormdata({
-            ...formdata,
-            [e.target.name]: e.target.value
-        });
-    }
+               if (response.data.success === true) {
+                   alert("Restaurant login successful");
+                   navigate("/dashboard", {state: response.data.restaurant});
+               }
+    }catch(error) {
+               console.log(error.response.data);
+               alert( error.response.data.message || "Invalid username or password");
+           }
+    };
+  
     return (
         <>
             <div>
                 <form onSubmit={print}>
-                    <label>Restaurant Name</label>
-                    <input placeholder="Enter Restaurant Name" required type="text" name="user"  value={formdata.user} onChange={handlechange}
-                    />
+                    <label>Restaurant Email</label>
+                    <input placeholder="Enter Restaurant Email" required type="email" name="email"  value={formdata.email} onChange={handlechange}/>
                     <br /><br />
 
                     <label>Password</label>
-                    <input placeholder="Enter Password" required type="password" name="pass" value={formdata.pass} onChange={handlechange}
-                    />
+                    <input placeholder="Enter Password" required type="password" name="password" value={formdata.password} onChange={handlechange}/>
                     <br /><br />
 
                     <button type="submit">Login</button>
