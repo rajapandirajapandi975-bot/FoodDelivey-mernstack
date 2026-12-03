@@ -1,7 +1,7 @@
 function AdminOrderDetails() {
     return ( 
         <>
-        <h1> Admin Order details</h1>
+        <h1> Admin Order Details</h1>
         </>
      );
     

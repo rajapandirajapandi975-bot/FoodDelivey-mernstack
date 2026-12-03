@@ -1,5 +1,6 @@
 const Restaurant = require("../models/restaurant");
 const bcrypt=require("bcrypt")
+const jwt = require("jsonwebtoken");
 
 const registerRestaurant = async (req, res) => {
     try {
@@ -11,9 +12,7 @@ const registerRestaurant = async (req, res) => {
                 message: "All fields are required"
             });
         }
-
         const existingRestaurant = await Restaurant.findOne({ email });
-
         if (existingRestaurant) {
             return res.status(409).json({
                 success: false,
@@ -29,7 +28,6 @@ const registerRestaurant = async (req, res) => {
             phone, 
             address
         });
-        console.log(data);
         await data.save();
         return res.status(201).json({
             success: true,
@@ -69,14 +67,12 @@ const loginRestaurant = async (req, res) => {
         }
 
         const restaurant = await Restaurant.findOne({ email });
-
         if (!restaurant) {
             return res.status(404).json({
                 success: false,
                 message: "Restaurant account not found"
             });
         }
-
         const validpassword=await bcrypt.compare(password,restaurant.password)
         if(!validpassword){
             return res.status(400).json({
@@ -84,10 +80,17 @@ const loginRestaurant = async (req, res) => {
             message: "Password is wrong"
         });
     }
+        const token = jwt.sign({
+        id: restaurant._id,
+        role: "restaurant"
+        },process.env.JWT_SECRET,{
+        expiresIn: "1d"
+        });
 
         return res.status(200).json({
             success: true,
             message: "Restaurant login successful",
+            token:token,
             restaurant:{
                 id:restaurant._id,
                 restaurantName:restaurant.restaurantName,

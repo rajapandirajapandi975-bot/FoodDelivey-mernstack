@@ -13,7 +13,7 @@ router.post("/register", registerRestaurant);
 router.post("/login", loginRestaurant);
 router.get("/getrestaurants",
     authmiddleware,
-    authorizedrole("user"),
+    authorizedrole("restaurant"),
     getrestaurants)
 
 module.exports = router;

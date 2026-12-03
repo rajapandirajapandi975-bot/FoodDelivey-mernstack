@@ -6,7 +6,12 @@ function AdminRestaurantDetails() {
             useEffect(()=>{
                 const getdata=async()=>{
                     try{
-                        const response=await API.get("/api/restaurants/getrestaurants")
+                        const token = localStorage.getItem("token");
+                        const response=await API.get("/api/restaurants/getrestaurants",{
+                            headers:{
+                                Authorization: `Bearer ${token}`
+                            }
+                        })
                         if(response.data.success===true){
                             setUserdata(response.data.data)
                         }else{
@@ -20,7 +25,7 @@ function AdminRestaurantDetails() {
             },[])
     return ( 
         <>
-        <h1>Admin restaurant details</h1>
+        <h1>Admin Restaurant Details</h1>
             <table>
                 <thead>
                     <tr>

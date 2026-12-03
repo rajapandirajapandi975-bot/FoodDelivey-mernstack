@@ -20,12 +20,12 @@ function RestaurantLogin() {
     const print = async (e) => {
         e.preventDefault();
    try {
-        console.log("Login data", formdata);
         const response = await API.post("/api/restaurants/login",formdata);
 
                if (response.data.success === true) {
-                   alert("Restaurant login successful");
-                   navigate("/dashboard", {state: response.data.restaurant});
+                    localStorage.setItem("token", response.data.token);
+                    alert("Restaurant login successful");
+                    navigate("/dashboard", {state: response.data.restaurant});
                }
     }catch(error) {
                console.log(error.response.data);

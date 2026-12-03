@@ -7,7 +7,6 @@ function AdminCustomerDetails() {
             const getdata=async()=>{
                 try{
                     const token=localStorage.getItem("token")
-                    console.log("Stored Token:", token);
                     const response=await API.get("/api/customers/getcustomers",{
                         headers:{
                             Authorization:`Bearer ${token}`

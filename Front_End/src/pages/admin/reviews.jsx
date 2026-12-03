@@ -1,7 +1,7 @@
 function AdminReviews() {
     return ( 
         <>
-        <h1>admin review</h1>
+        <h1>Admin Reviews</h1>
         </>
      );
 }

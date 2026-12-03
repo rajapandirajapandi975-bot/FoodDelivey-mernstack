@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 import API from "../../components/api";
 
 function Register() {
-
     const navigate = useNavigate();
 
     const [formdata, setFormdata] = useState({
@@ -32,7 +31,6 @@ function Register() {
                 alert("Customer registration successful");
                 navigate("/login");
             }
-
         } catch (error) {
             console.log(error.response?.data);
             alert(
@@ -44,9 +42,7 @@ function Register() {
     return (
         <div>
             <h2>Customer Registration</h2>
-
             <form onSubmit={handlesubmit}>
-
                 <input type="text" name="name" placeholder="Enter your name" value={formdata.name} onChange={handlechange} required/>
                 <br /><br />
 
@@ -62,12 +58,8 @@ function Register() {
                 <input type="text" name="address" placeholder="Enter your address" value={formdata.address} onChange={handlechange} required/>
                 <br /><br />
 
-                <button type="submit">
-                    Register
-                </button>
-
+                <button type="submit">Register </button>
             </form>
-
         </div>
     );
 }
