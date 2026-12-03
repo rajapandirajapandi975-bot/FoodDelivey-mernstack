@@ -20,7 +20,7 @@ function RestaurantLogin() {
     const print = async (e) => {
         e.preventDefault();
    try {
-        const response = await API.post("/api/restaurants/login",formdata);
+        const response = await API.post("/api/authrestaurant/login",formdata);
 
                if (response.data.success === true) {
                     localStorage.setItem("token", response.data.token);
