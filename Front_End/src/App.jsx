@@ -39,6 +39,7 @@ import AdminRestaurantDetails from './pages/admin/restaurantDetails'
 import AdminOrderDetails from './pages/admin/orderDetails'
 import AdminReviews from './pages/admin/reviews'
 import Adminlayout from './pages/admin/adminlayout'
+import commonDashboard from './pages/commonDashboard'
 
 function App() {
   return (
@@ -71,6 +72,8 @@ function App() {
         <Route path="/manageorders" element={<ManageOrders />} />
         <Route path="/reviews" element={<Reviews />} />
         <Route path="/restaurantprofile" element={<RestaurantProfile />} />
+
+        <Route path="/dashboard" element={<Dashboard />} />
 
         <Route path="/admin" element={<Adminlayout/>}>
             <Route path="dashboard" element={<AdminDashboard/>}/>

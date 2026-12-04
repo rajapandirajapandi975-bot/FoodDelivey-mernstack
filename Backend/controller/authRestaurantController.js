@@ -2,7 +2,7 @@ const Restaurant = require("../models/restaurant");
 const bcrypt=require("bcrypt")
 const jwt = require("jsonwebtoken");
 
-const registerRestaurant = async (req, res) => {
+const registerRestaurant = async (req, res, next) => {
     try {
         const { restaurantName, ownerName,email, password, phone,address } = req.body;
 
@@ -35,7 +35,7 @@ const registerRestaurant = async (req, res) => {
         });
 
     } catch (error) {
-        if(error.message === "Validation error"){
+        if(error.message === "ValidationError"){
             return res.status(409).json({
                 success:false,
                 message:"Validation Error"
@@ -47,11 +47,7 @@ const registerRestaurant = async (req, res) => {
                 message:"Email already exists"
             })
         }
-         return res.status(500).json({
-            success: false,
-            message: "Restaurant registration failed",
-            error: error.message
-        });
+         next(error)
     }
 };
 

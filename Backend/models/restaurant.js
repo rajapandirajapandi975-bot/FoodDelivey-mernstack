@@ -38,6 +38,7 @@ const restaurantSchema = new mongoose.Schema({
     },
     role:{
         type : String,
+        enum:["restaurant","admin"],
         default:"restaurant"
     }
 });

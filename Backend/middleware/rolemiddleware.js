@@ -8,7 +8,7 @@ const authorizedrole = (...allowedRoles) => {
                 message: "Authentication required"
             });
         }
-
+        
         if (!allowedRoles.includes(authenticatedUser.role)) {
             return res.status(403).json({
                 success: false,

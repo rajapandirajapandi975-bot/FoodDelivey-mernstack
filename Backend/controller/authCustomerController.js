@@ -2,7 +2,7 @@ const Customer = require("../models/customer");
 const bcrypt =require("bcrypt");
 const jwt=require("jsonwebtoken")
 
-const registerCustomer = async (req, res) => {
+const registerCustomer = async (req, res,next) => {
     try {
         const { name, email, password, phone, address } = req.body;
 
@@ -39,7 +39,7 @@ const registerCustomer = async (req, res) => {
 
     } catch (error) {
 
-        if(error.message==="Validation error"){
+        if(error.name==="ValidationError"){
             return res.status(409).json({
                 success:false,
                 message:"Validation Error"
@@ -52,16 +52,11 @@ const registerCustomer = async (req, res) => {
                 message:"Email already exists"
             })
         }
-
-        res.status(500).json({
-            success: false,
-            message: "Customer registration failed",
-            data:error
-        });
+        next(error)
     }
 };
 
-const loginCustomer = async (req, res) => {
+const loginCustomer = async (req, res, next) => {
     try {
         const { email, password } = req.body;
         if (!email || !password) {
@@ -102,15 +97,12 @@ const loginCustomer = async (req, res) => {
                 name:customer.name,
                 email:customer.email,
                 phone:customer.phone,
-                address:customer.address
+                address:customer.address,
+                role:customer.role
             }
         });
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: "Login failed",
-            error: error.message
-        });
+       next(error)
     }
 };
 

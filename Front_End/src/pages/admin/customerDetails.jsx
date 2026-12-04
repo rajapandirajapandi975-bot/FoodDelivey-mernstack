@@ -6,7 +6,7 @@ function AdminCustomerDetails() {
         useEffect(()=>{
             const getdata=async()=>{
                 try{
-                    const token=localStorage.getItem("token")
+                    const token=localStorage.getItem("adminToken")
                     const response=await API.get("/api/customers/getcustomers",{
                         headers:{
                             Authorization:`Bearer ${token}`

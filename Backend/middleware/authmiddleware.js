@@ -26,9 +26,10 @@ const authmiddleware=async(req,res,next)=>{
             id: customer._id,
             role:decoded.role
         }
+        console.log("Decoded Role:",decoded.role)
         next();
     }catch(error){
-        if(error.name==="TokenExpiredError" || error.name==="JsonWebToken"){
+        if(error.name==="TokenExpiredError" || error.name==="JsonWebTokenError"){
             return res.status(401).json({
                 success:false,
                 message:"Invalid or Expired Token"

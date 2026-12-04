@@ -18,16 +18,17 @@ function Login() {
     const handlesubmit = async (event) => {
         event.preventDefault();
         try {
-            const response = await API.post("/api/authCustomer/login",logindata);
+            const response = await API.post("/api/auth/customers/login",logindata);
             if (response.data.success === true) {
-                 localStorage.setItem("token", response.data.token);
                  const decoded=jwtDecode(response.data.token);
                  if(decoded.role==="customer"){
+                    localStorage.setItem("customerToken", response.data.token);
                     alert("Customer login successful");
                     navigate("/dashboard", {state: response.data.user});
                  }else if(decoded.role==="admin"){
-                    alert("Login Success");
-                    navigate("admin/dashboard",{state: response.data.user})
+                    localStorage.setItem("adminToken", response.data.token);
+                    alert("Admin Login Success");
+                    navigate("/admin/dashboard",{state: response.data.user})
                  }else{
                     console.log("Invalid Role")
                  }

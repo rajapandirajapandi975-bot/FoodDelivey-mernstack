@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, useLocation } from "react-router-dom";
 import API from "../../components/api";
+import {jwtDecode} from "jwt-decode";
 
 function RestaurantLogin() {
     const navigate = useNavigate();
@@ -20,13 +21,20 @@ function RestaurantLogin() {
     const print = async (e) => {
         e.preventDefault();
    try {
-        const response = await API.post("/api/authrestaurant/login",formdata);
+        const response = await API.post("/api/auth/restaurants/login",formdata);
 
                if (response.data.success === true) {
-                    localStorage.setItem("token", response.data.token);
+                    localStorage.setItem("adminToken", response.data.token);
+                    if(decoded.role==="restaurant"){
                     alert("Restaurant login successful");
                     navigate("/dashboard", {state: response.data.restaurant});
-               }
+                    }else if(decoded.role==="admin"){
+                    alert("Restaurant login successful");
+                    navigate("/admin/dashboard",{state: response.data.restaurant})
+                    }else{
+                        alert("Invalid Role")
+                    }
+                }
     }catch(error) {
                console.log(error.response.data);
                alert( error.response.data.message || "Invalid username or password");

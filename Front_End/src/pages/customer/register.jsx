@@ -23,7 +23,7 @@ function Register() {
     const handlesubmit = async (event) => {
         event.preventDefault();
         try {
-            const response = await API.post("/api/authcustomer/register",formdata);
+            const response = await API.post("/api/auth/customers/register",formdata);
             if (response.data.success === true) {
                 alert("Customer registration successful");
                 navigate("/login");
