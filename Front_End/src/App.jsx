@@ -1,7 +1,3 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
@@ -32,6 +28,7 @@ import KitchenCapacity from "./pages/restaurant/kitchenCapacity";
 import ManageMeals from "./pages/restaurant/manageMeals";
 import Reviews from "./pages/restaurant/reviews";
 import RestaurantProfile from "./pages/restaurant/restaurantProfile";
+import Restaurantlayout from './pages/restaurant/restaurantlayout'
 
 import AdminDashboard from './pages/admin/dashboard'
 import AdminCustomerDetails from './pages/admin/customerDetails'
@@ -54,15 +51,6 @@ function App() {
 
         <Route path="/restaurantregister" element={<RestaurantRegister />} />
         <Route path="/restaurantlogin" element={<RestaurantLogin />} />
-        <Route path="/restaurantdashboard" element={<RestaurantDashboard />} />
-        <Route path="/manageFood" element={<ManageFood />} />
-        <Route path="/addfood" element={<AddFood />} />
-        <Route path="/customrequests" element={<CustomRequests />} />
-        <Route path="/managemeals" element={<ManageMeals />} />
-        <Route path="/kitchencapacity" element={<KitchenCapacity />} />
-        <Route path="/manageorders" element={<ManageOrders />} />
-        <Route path="/reviews" element={<Reviews />} />
-        <Route path="/restaurantprofile" element={<RestaurantProfile />} />
 
         <Route path="/admin" element={<Adminlayout/>}>
             <Route path="dashboard" element={<AdminDashboard/>}/>
@@ -86,6 +74,18 @@ function App() {
             <Route path="profile" element={<Profile/>}/>    
             <Route path="restaurantDetails" element={<RestaurantDetails/>}/>    
             <Route path="restaurants" element={<Restaurants/>}/>    
+        </Route>
+
+        <Route path="/restaurant" element={<Restaurantlayout/>}>
+          <Route path="restaurantDashboard" element={<RestaurantDashboard/>}/>
+          <Route path="addFood" element={<AddFood/>}/>
+          <Route path="customRequests" element={<CustomRequests/>}/>
+          <Route path="kitchenCapacity" element={<KitchenCapacity/>}/>
+          <Route path="manageFood" element={<ManageFood/>}/>
+          <Route path="manageMeals" element={<ManageMeals/>}/>
+          <Route path="manageOrders" element={<ManageOrders/>}/>
+          <Route path="restaurantProfile" element={<RestaurantProfile/>}/>
+          <Route path="reviews" element={<Reviews/>}/>
         </Route>
 
       </Routes>

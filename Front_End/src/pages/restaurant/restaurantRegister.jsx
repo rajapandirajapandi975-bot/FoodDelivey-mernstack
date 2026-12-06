@@ -34,33 +34,88 @@ function RestaurantRegister() {
     }
   }
 
-  return (
-    <div>
-      <h2>Restaurant Registration</h2>
-    
-      <form onSubmit={handleSubmit}>
+ return (
+        <div className="min-h-screen bg-gradient-to-br from-orange-100 via-yellow-50 to-orange-200 flex items-center justify-center p-6">
+            <div className="w-full max-w-xl bg-white rounded-2xl shadow-2xl overflow-hidden">
+                <div className="bg-orange-500 text-white text-center py-7">
+                    <h1 className="text-3xl font-extrabold tracking-widest"> FOODLY </h1>
+                    <p className="text-orange-100 mt-2">
+                        Bring your restaurant to the world!
+                    </p>
+                </div>
 
-        <input type="text" placeholder="Enter a Restaurant Name" name="restaurantName" value={restaurant.restaurantName} onChange={handlechange}/>
-        <br /><br />
+                <div className="p-8">
+                    <h2 className="text-2xl font-bold text-gray-800 text-center"> Restaurant Registration </h2>
+                    <p className="text-gray-500 text-center mt-2 mb-7">
+                        Register your restaurant with Foodly
+                    </p>
 
-        <input type="text" placeholder="Enter a Owner Name" name="ownerName" value={restaurant.ownerName} onChange={handlechange}/>
-        <br /><br />
+                    <form onSubmit={handleSubmit} className="space-y-5">
+                        <div>
+                            <label className="block text-gray-700 font-semibold mb-2">   Restaurant Name  </label>
+                            <input type="text"  placeholder="Enter restaurant name" name="restaurantName" value={restaurant.restaurantName} onChange={handlechange} required
+                                className="w-full px-4 py-3 border border-gray-300 rounded-lg bg-gray-50 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200 transition duration-300"
+                            />
+                        </div>
 
-        <input type="email" placeholder="Enter a Email"  name="email" value={restaurant.email} onChange={handlechange}/>
-        <br /><br />
+                        <div>
+                            <label className="block text-gray-700 font-semibold mb-2"> Owner Name </label>
+                            <input type="text" placeholder="Enter owner name" name="ownerName" value={restaurant.ownerName} onChange={handlechange} required
+                                className="w-full px-4 py-3 border border-gray-300 rounded-lg bg-gray-50 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200 transition duration-300"
+                            />
+                        </div>
 
-        <input type="password" placeholder="Enter a password" name="password" value={restaurant.password} onChange={handlechange}/>
-        <br /><br />
+                        <div>
+                            <label className="block text-gray-700 font-semibold mb-2"> Email </label>
+                            <input type="email" placeholder="Enter email address" name="email"  value={restaurant.email} onChange={handlechange} required
+                                className="w-full px-4 py-3 border border-gray-300 rounded-lg bg-gray-50 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200 transition duration-300"
+                            />
+                        </div>
 
-        <input type="tel" placeholder="Enter a Phone number" name="phone" value={restaurant.phone} onChange={handlechange}/>
-        <br /><br />
+                        <div>
+                            <label className="block text-gray-700 font-semibold mb-2"> Password </label>
+                            <input type="password" placeholder="Enter password"  name="password" value={restaurant.password} onChange={handlechange}  required
+                                className="w-full px-4 py-3 border border-gray-300 rounded-lg bg-gray-50 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200 transition duration-300"
+                            />
+                        </div>
 
-        <input type="text" placeholder="Enter a Address" name="address" value={restaurant.address} onChange={handlechange} />
-        <br /><br />
+                        <div>
+                            <label className="block text-gray-700 font-semibold mb-2"> Phone Number </label>
+                            <input type="tel" placeholder="Enter phone number" name="phone" value={restaurant.phone} onChange={handlechange} required
+                                className="w-full px-4 py-3 border border-gray-300 rounded-lg bg-gray-50 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200 transition duration-300"
+                            />
+                        </div>
 
-        <button type="submit">Register</button>
-      </form>
-    </div>
-  );
+                        <div>
+                            <label className="block text-gray-700 font-semibold mb-2"> Restaurant Address </label>
+                            <input type="text" placeholder="Enter restaurant address" name="address" value={restaurant.address} onChange={handlechange} required
+                                className="w-full px-4 py-3 border border-gray-300 rounded-lg bg-gray-50 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200 transition duration-300"
+                            />
+                        </div>
+
+                        <button type="submit" className="w-full bg-orange-500 text-white py-3 rounded-lg font-bold text-lg shadow-md hover:bg-orange-600 hover:shadow-xl hover:-translate-y-1 transition duration-300" >
+                            Register Restaurant
+                        </button>
+
+                    </form>
+
+                    <p className="text-center text-gray-600 mt-7">
+                        Already registered?
+                        <span onClick={() => navigate("/restaurantlogin")}
+                            className="text-orange-600 font-bold ml-2 cursor-pointer hover:text-orange-800 hover:underline"
+                        >
+                            Login
+                        </span>
+                    </p>
+                </div>
+
+                <div className="bg-gray-100 text-center py-4">
+                    <p className="text-sm text-gray-500">
+                        © 2026 Foodly. All rights reserved.
+                    </p>
+                </div>
+            </div>
+        </div>
+ )
 }
 export default RestaurantRegister;
