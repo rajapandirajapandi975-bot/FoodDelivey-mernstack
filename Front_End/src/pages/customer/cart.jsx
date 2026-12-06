@@ -2,7 +2,7 @@ import { useState } from 'react'
 function Cart() {
   return (
     <div>
-      <h1>cart</h1>
+      <h1>Cart</h1>
     </div>
   );
 }

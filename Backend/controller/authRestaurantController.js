@@ -35,7 +35,7 @@ const registerRestaurant = async (req, res, next) => {
         });
 
     } catch (error) {
-        if(error.message === "ValidationError"){
+        if(error.name === "ValidationError"){
             return res.status(409).json({
                 success:false,
                 message:"Validation Error"

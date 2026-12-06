@@ -2,7 +2,7 @@ import { useState } from 'react'
 function Preferences() {
   return (
     <div>
-      <h1>preferences</h1>
+      <h1>Preferences</h1>
     </div>
   );
 }

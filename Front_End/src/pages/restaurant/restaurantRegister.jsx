@@ -23,7 +23,7 @@ function RestaurantRegister() {
     const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-        const response = await API.post("/api/auth/restaurants/register", restaurant );
+        const response = await API.post("/api/auth/restaurants/restaurantregister", restaurant );
         if (response.data.success === true) {
             alert("Restaurant registration successful");
             navigate("/restaurantlogin");

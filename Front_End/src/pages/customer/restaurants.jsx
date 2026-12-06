@@ -3,7 +3,7 @@ import RestaurantDetails from './restaurantDetails';
 function Restaurants() {
   return (
     <div>
-      <h1>restaurant</h1>
+      <h1>Restaurant</h1>
     </div>
   );
 }

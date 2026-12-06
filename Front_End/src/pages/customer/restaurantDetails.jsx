@@ -2,7 +2,7 @@ import { useState } from 'react'
 function RestaurantDetails() {
   return (
     <div>
-      <h1>restaurant details</h1>
+      <h1>Restaurant Details</h1>
     </div>
   );
 }

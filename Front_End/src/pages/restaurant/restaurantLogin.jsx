@@ -19,17 +19,22 @@ function RestaurantLogin() {
     });
 };
     const print = async (e) => {
-        e.preventDefault();
+        e.preventDefault(); 
    try {
-        const response = await API.post("/api/auth/restaurants/login",formdata);
+        const response = await API.post("/api/auth/restaurants/restaurantlogin",formdata);
 
                if (response.data.success === true) {
-                    localStorage.setItem("adminToken", response.data.token);
+                    const decoded = jwtDecode(response.data.token);
+                    localStorage.removeItem("adminToken");
+                    localStorage.removeItem("customerToken");
+                    localStorage.removeItem("restaurantToken");
                     if(decoded.role==="restaurant"){
+                    localStorage.setItem("restaurantToken", response.data.token);
                     alert("Restaurant login successful");
-                    navigate("/dashboard", {state: response.data.restaurant});
+                    navigate("/restaurantdashboard", {state: response.data.restaurant});
                     }else if(decoded.role==="admin"){
-                    alert("Restaurant login successful");
+                    localStorage.setItem("adminToken", response.data.token);
+                    alert("Admin login successful");
                     navigate("/admin/dashboard",{state: response.data.restaurant})
                     }else{
                         alert("Invalid Role")

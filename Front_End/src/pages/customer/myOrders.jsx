@@ -2,7 +2,7 @@ import { useState } from 'react'
 function MyOrders() {
   return (
     <div>
-      <h1>my orders</h1>
+      <h1>My Orders</h1>
     </div>
   );
 }

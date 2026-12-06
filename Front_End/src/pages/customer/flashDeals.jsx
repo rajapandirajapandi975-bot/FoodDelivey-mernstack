@@ -2,7 +2,7 @@ import { useState } from 'react'
 function FlashDeals() {
   return (
     <div>
-      <h1>Flash deals</h1>
+      <h1>Flash Deals</h1>
     </div>
   );
 }

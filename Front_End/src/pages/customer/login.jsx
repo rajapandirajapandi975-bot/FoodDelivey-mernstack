@@ -21,10 +21,13 @@ function Login() {
             const response = await API.post("/api/auth/customers/login",logindata);
             if (response.data.success === true) {
                  const decoded=jwtDecode(response.data.token);
+                 localStorage.removeItem("adminToken");
+                 localStorage.removeItem("customerToken");
+                 localStorage.removeItem("restaurantToken");
                  if(decoded.role==="customer"){
                     localStorage.setItem("customerToken", response.data.token);
                     alert("Customer login successful");
-                    navigate("/dashboard", {state: response.data.user});
+                    navigate("/customer/customerDashboard", {state: response.data.user});
                  }else if(decoded.role==="admin"){
                     localStorage.setItem("adminToken", response.data.token);
                     alert("Admin Login Success");
