@@ -12,6 +12,7 @@ const restaurantRoutes = require("./routes/restaurantRoutes")
 const authCustomerRoutes=require("./routes/authCustomerRoutes")
 const authRestaurantRoutes=require("./routes/authRestaurantRoutes")
 const errormiddleware=require("./middleware/errorHandlingMiddleware")
+const limit=require("./middleware/ratelimitmiddleware")
 
 const allowedorigins=["http://localhost:5173"]
 const corsOption={
@@ -32,10 +33,11 @@ allowedHeaders:["content-Type","Authorization"]
 app.use(cors())
 app.use(express.json())
 
-app.use("/api/customers", customerRoutes)
-app.use("/api/restaurants", restaurantRoutes)
-app.use("/api/auth/customers",authCustomerRoutes)
-app.use("/api/auth/restaurants",authRestaurantRoutes)
+app.use(limit)
+app.use("/api/customers",limit, customerRoutes)
+app.use("/api/restaurants",limit, restaurantRoutes)
+app.use("/api/auth/customers",limit,authCustomerRoutes)
+app.use("/api/auth/restaurants",limit,authRestaurantRoutes)
 app.use(errormiddleware)
 
 app.listen(5001,()=>{

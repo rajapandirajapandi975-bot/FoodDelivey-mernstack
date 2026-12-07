@@ -13,6 +13,7 @@ router.get("/getrestaurants",
 
 router.get("/getrestaurantdata",
     authmiddleware,
+    authorizedrole("restaurant"),
     getrestaurantdata
 )
 

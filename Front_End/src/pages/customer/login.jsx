@@ -82,11 +82,6 @@ function Login() {
                     </p>
                 </div>
 
-                <div className="bg-gray-100 text-center py-4">
-                    <p className="text-sm text-gray-500">
-                        © 2026 Foodly. All rights reserved.
-                    </p>
-                </div>
             </div>
         </div>
     );

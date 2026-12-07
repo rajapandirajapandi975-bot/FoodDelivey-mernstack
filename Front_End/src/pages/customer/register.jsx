@@ -30,10 +30,7 @@ function Register() {
             }
         } catch (error) {
             console.log(error.response?.data);
-            alert(
-                error.response?.data?.message ||
-                "Registration failed"
-            );
+            alert(error.response?.data?.message ||"Registration failed");
         }
     };
    return (
@@ -49,41 +46,28 @@ function Register() {
             </div>
             <div className="p-8">
                 <h2 className="text-2xl font-bold text-gray-800 text-center"> Create Account </h2>
-
                 <p className="text-gray-500 text-center mt-2 mb-7">
                     Register to start ordering your favourite food!
                 </p>
-
-                <form onSubmit={handlesubmit} className="space-y-5">
-                    <div>
+                <form onSubmit={handlesubmit} className="space-y-5">        
                         <label className="block text-gray-700 font-semibold mb-2"> Name </label>
                         <input  type="text" name="name" placeholder="Enter your name" value={formdata.name} onChange={handlechange} required className="w-full px-4 py-3 border border-gray-300 rounded-lg bg-gray-50 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200 transition" />
-                    </div>
 
-                    <div>
                         <label className="block text-gray-700 font-semibold mb-2"> Email </label>
                         <input type="email" name="email" placeholder="Enter your email" value={formdata.email} onChange={handlechange} required  className="w-full px-4 py-3 border border-gray-300 rounded-lg bg-gray-50 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200 transition" />
-                    </div>
 
-                    <div>
                         <label className="block text-gray-700 font-semibold mb-2"> Password </label>
                         <input type="password" name="password" placeholder="Enter your password" value={formdata.password} onChange={handlechange} required className="w-full px-4 py-3 border border-gray-300 rounded-lg bg-gray-50 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200 transition" />
-                    </div>
 
-                    <div>
                         <label className="block text-gray-700 font-semibold mb-2"> Phone Number </label>
                         <input type="tel" name="phone" placeholder="Enter your phone number" value={formdata.phone} onChange={handlechange} required className="w-full px-4 py-3 border border-gray-300 rounded-lg bg-gray-50 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200 transition" />
-                    </div>
 
-                    <div>
                         <label className="block text-gray-700 font-semibold mb-2"> Address </label>
                         <input type="text" name="address" placeholder="Enter your address" value={formdata.address} onChange={handlechange} required className="w-full px-4 py-3 border border-gray-300 rounded-lg bg-gray-50 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200 transition"/>
-                    </div>
 
                     <button type="submit" className="w-full bg-orange-500 text-white py-3 rounded-lg font-bold text-lg shadow-md hover:bg-orange-600 hover:shadow-lg hover:-translate-y-1 transition duration-300">
                         Create Account
                     </button>
-
                 </form>
 
                 <p className="text-center text-gray-600 mt-6">
@@ -95,7 +79,6 @@ function Register() {
                 </p>
 
             </div>
-
             <div className="bg-gray-100 text-center py-4">
                 <p className="text-sm text-gray-500">
                     © 2026 Foodly. All rights reserved.

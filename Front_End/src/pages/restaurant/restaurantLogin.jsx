@@ -31,7 +31,7 @@ function RestaurantLogin() {
                     if(decoded.role==="restaurant"){
                     localStorage.setItem("restaurantToken", response.data.token);
                     alert("Restaurant login successful");
-                    navigate("/restaurantdashboard", {state: response.data.restaurant});
+                    navigate("/restaurant/restaurantdashboard", {state: response.data.restaurant});
                     }else if(decoded.role==="admin"){
                     localStorage.setItem("adminToken", response.data.token);
                     alert("Admin login successful");
