@@ -27,7 +27,7 @@ const getrestaurantdata=async(req,res)=>{
     }catch(error){
         res.status(500).json({
             success:false,
-            message:eror.message
+            message:error.message
         })
     }
 }
@@ -37,7 +37,7 @@ const  updaterestaurantprofile=async(req,res,next)=>{
         const {id,restaurantName,ownerName,email,address}=req.body
         const update={}
         if(id==undefined){
-            return re.status(400).json({
+            return res.status(400).json({
                 success:false,
                 message:"Need id to update"
             })
@@ -64,10 +64,14 @@ const  updaterestaurantprofile=async(req,res,next)=>{
         if(!updatedrestaurant){
             return res.status(404).json({
                 success:false,
-                message:"Updated Successfully",
-                data:updatedrestaurant
+                message:"Restaurant not found"
             })
         }
+        res.status(200).json({
+            success:true,
+            message:"Restaurant updated successfully",
+            data:updatedrestaurant
+        })
     }catch(error){
         next(error)
     }
