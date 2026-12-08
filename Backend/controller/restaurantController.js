@@ -1,5 +1,12 @@
 const Restaurant = require("../models/restaurant");
 
+const { PutObjectCommand } = require("@aws-sdk/client-s3");
+const crypto = require("crypto");
+const s3 = require("../config/s3");
+
+const { GetObjectCommand } = require("@aws-sdk/client-s3");
+const { getSignedUrl } = require("@aws-sdk/s3-request-presigner");
+
 const getrestaurants=async(req,res)=>{
     try{
         const restaurants=await Restaurant.find().select("-password")
@@ -77,4 +84,94 @@ const  updaterestaurantprofile=async(req,res,next)=>{
     }
 }
 
-module.exports={getrestaurants,getrestaurantdata,updaterestaurantprofile}
+const uploadRestaurantProfilePhoto = async (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({
+        success: false,
+        message: "Please upload an image"
+      });
+    }
+
+    const fileExtension = req.file.mimetype.split("/")[1];
+    const fileName = `profile-photos/${req.restaurant.id}/${crypto.randomUUID()}.${fileExtension}`;
+    const command = new PutObjectCommand({
+      Bucket: process.env.AWS_S3_BUCKET_NAME,
+      Key: fileName,
+      Body: req.file.buffer,
+      ContentType: req.file.mimetype
+    });
+
+    await s3.send(command);
+    const updatedRestaurant = await Restaurant.findByIdAndUpdate(
+        req.restaurant.id,
+        {
+            profilePhotoKey: fileName
+        },
+        {
+            new: true
+        }
+    );
+    if (!updatedRestaurant) {
+        return res.status(404).json({
+        success: false,
+        message: "Restaurant not found"
+    });
+}
+    return res.status(200).json({
+      success: true,
+      message: "Restaurant Profile photo uploaded successfully",
+      imageKey: fileName
+    });
+
+  } catch (error) {
+    console.error("Profile photo upload error:", error);
+
+   next(error)
+  }
+};
+
+const getRestaurantProfilePhoto = async (req, res) => {
+  try {
+    const restaurant = await Restaurant.findById(req.restaurant.id);
+
+    if (!restaurant) {
+      return res.status(404).json({
+        success: false,
+        message: "Restaurant not found"
+      });
+    }
+
+    if (!restaurant.profilePhotoKey) {
+      return res.status(404).json({
+        success: false,
+        message: "Profile photo not found"
+      });
+    }
+
+    const command = new GetObjectCommand({
+      Bucket: process.env.AWS_S3_BUCKET_NAME,
+      Key: restaurant.profilePhotoKey
+    });
+
+    const imageUrl = await getSignedUrl(s3, command, {
+      expiresIn: 3600
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: "Restaurant Profile photo retrieved successfully",
+      imageUrl
+    });
+
+  } catch (error) {
+    console.error("Profile photo retrieval error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to retrieve profile photo"
+    });
+  }
+};
+
+module.exports={getrestaurants,getrestaurantdata,updaterestaurantprofile,uploadRestaurantProfilePhoto,getRestaurantProfilePhoto}

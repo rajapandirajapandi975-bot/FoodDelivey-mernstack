@@ -26,7 +26,8 @@ const registerRestaurant = async (req, res, next) => {
             email, 
             password:hashedpassword, 
             phone, 
-            address
+            address,
+            role:"restaurant"
         });
         await data.save();
         return res.status(201).json({

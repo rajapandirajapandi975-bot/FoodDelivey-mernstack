@@ -38,8 +38,11 @@ const restaurantSchema = new mongoose.Schema({
     },
     role:{
         type : String,
-        enum:["restaurant","admin"],
         default:"restaurant"
+    },
+    profilePhotoKey:{
+        type:String,
+        default:null
     }
 });
 
