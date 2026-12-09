@@ -14,7 +14,7 @@ const authRestaurantRoutes=require("./routes/authRestaurantRoutes")
 const errormiddleware=require("./middleware/errorHandlingMiddleware")
 const limit=require("./middleware/ratelimitmiddleware")
 
-const allowedorigins=["http://localhost:5173"]
+const allowedorigins=["http://localhost:5173","https://food-delivey-mernstack.vercel.app"]
 const corsOption={
     origin:function(origin,callback){
         if(!origin){
