@@ -84,7 +84,7 @@ const  updaterestaurantprofile=async(req,res,next)=>{
     }
 }
 
-const uploadRestaurantProfilePhoto = async (req, res) => {
+const uploadRestaurantProfilePhoto = async (req, res,next) => {
   try {
     if (!req.file) {
       return res.status(400).json({
@@ -174,4 +174,23 @@ const getRestaurantProfilePhoto = async (req, res) => {
   }
 };
 
-module.exports={getrestaurants,getrestaurantdata,updaterestaurantprofile,uploadRestaurantProfilePhoto,getRestaurantProfilePhoto}
+const getRestaurantsForCustomers=async(req,res,next)=>{
+    try{
+        const restaurants =await Restaurant.find().select("-password");
+        res.status(200).json({
+            success:true,
+            message:"Restaurants fetched successfully",
+            data:restaurants
+        })
+    }catch(error){
+        next(error)
+    }
+}
+
+module.exports={getrestaurants,
+    getrestaurantdata,
+    updaterestaurantprofile,
+    uploadRestaurantProfilePhoto,
+    getRestaurantProfilePhoto,
+    getRestaurantsForCustomers
+}

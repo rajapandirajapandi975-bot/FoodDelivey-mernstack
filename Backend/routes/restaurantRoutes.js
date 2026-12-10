@@ -1,7 +1,12 @@
 const express = require("express");
 const router = express.Router();
 
-const {getrestaurants,getrestaurantdata, updaterestaurantprofile, uploadRestaurantProfilePhoto, getRestaurantProfilePhoto} = require("../controller/restaurantController");
+const {getrestaurants,
+    getrestaurantdata, 
+    updaterestaurantprofile, 
+    uploadRestaurantProfilePhoto, 
+    getRestaurantProfilePhoto, 
+    getRestaurantsForCustomers} = require("../controller/restaurantController");
 
 const authmiddleware = require("../middleware/authmiddleware");
 const authorizedrole = require("../middleware/rolemiddleware");
@@ -33,6 +38,12 @@ router.post("/restaurantupload-profile-photo",
 router.get("/getrestaurant-profile-photo",
     authmiddleware,
     getRestaurantProfilePhoto
+);
+
+router.get("/getrestaurantsforcustomers",
+    authmiddleware,
+    authorizedrole("customer"),
+    getRestaurantsForCustomers
 )
 
 module.exports = router;
