@@ -11,6 +11,7 @@ const customerRoutes = require("./routes/customerRoutes")
 const restaurantRoutes = require("./routes/restaurantRoutes")
 const authCustomerRoutes=require("./routes/authCustomerRoutes")
 const authRestaurantRoutes=require("./routes/authRestaurantRoutes")
+const foodRoutes = require("./routes/foodRoutes");
 const errormiddleware=require("./middleware/errorHandlingMiddleware")
 const limit=require("./middleware/ratelimitmiddleware")
 
@@ -38,6 +39,7 @@ app.use("/api/customers",limit, customerRoutes)
 app.use("/api/restaurants",limit, restaurantRoutes)
 app.use("/api/auth/customers",limit,authCustomerRoutes)
 app.use("/api/auth/restaurants",limit,authRestaurantRoutes)
+app.use("/api/foods", foodRoutes);
 app.use(errormiddleware)
 
 app.listen(5001,()=>{
